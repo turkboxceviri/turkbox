@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0A08">
+<title>Türkbox — Oyun altyazıları, oynarken Türkçe</title>
+<meta name="description" content="Türkbox oyunun altyazısını ekrandan okur, Türkçeye çevirir ve oyunun üstüne yazar. Windows'ta bilgisayarında, PlayStation ve Xbox'ta telefonunla çalışır. Ücretsiz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Türkbox — Oyun altyazıları, artık Türkçe">
+<meta property="og:description" content="Ekrandaki altyazıyı okur, Türkçesini oyunun üstüne yazar, istersen seslendirir. Windows ve Android.">
+<meta property="og:url" content="https://posmakinesi.github.io/Turkbox-for-PS-XBOX/">
+<link rel="canonical" href="https://posmakinesi.github.io/Turkbox-for-PS-XBOX/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120E0B'/%3E%3Crect x='7' y='11' width='18' height='3' rx='1.5' fill='%23EDA13F'/%3E%3Crect x='7' y='17' width='12' height='3' rx='1.5' fill='%23F5EEE5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Türkbox — tek site, iki platform.
+   Sıcak kömür zemin, kehribar ışık, ince ızgara; tek hatırlanacak öğe oyun üstündeki altyazı. */
+
+:root {
+  color-scheme: dark;
+  --ink: #0d0a08;
+  --ink-deep: #090605;
+  --panel: #17110d;
+  --text: #f5eee5;
+  --muted: #b3a494;
+  --muted-dim: #82756a;
+  --line: rgba(245, 238, 229, 0.1);
+  --line-strong: rgba(245, 238, 229, 0.2);
+  --signal: #eda13f;
+  --signal-soft: #f6c67f;
+  --cream: #f4e8d8;
+  --cream-ink: #1a1109;
+  --font: "Instrument Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 48px);
+  --max: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(237, 161, 63, 0.32);
+  color: #fff;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--cream-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.18s ease;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Başlık */
+
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 14px var(--gutter);
+  background: color-mix(in srgb, var(--ink) 76%, transparent);
+  border-bottom: 1px solid rgba(245, 238, 229, 0.06);
+}
+
+.head-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-head {
+    backdrop-filter: blur(14px) saturate(120%);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  color: rgba(245, 238, 229, 0.78);
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 26px;
+  margin-left: auto;
+  font-size: 14.5px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 0;
+  transition: color 0.16s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+/* Düğmeler */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--cream);
+  color: var(--cream-ink);
+  box-shadow: 0 18px 40px -22px rgba(244, 232, 216, 0.55);
+}
+
+.btn-primary:hover {
+  background: #fffaf2;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  background: rgba(245, 238, 229, 0.04);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: rgba(245, 238, 229, 0.09);
+  border-color: rgba(245, 238, 229, 0.32);
+}
+
+.btn-small {
+  height: 38px;
+  padding: 0 16px;
+  margin-left: auto;
+  font-size: 14px;
+  border-color: var(--line-strong);
+  background: rgba(245, 238, 229, 0.05);
+  color: var(--text);
+}
+
+.btn-small:hover {
+  background: rgba(245, 238, 229, 0.1);
+}
+
+.btn-large {
+  height: 54px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.btn-mark {
+  flex: none;
+  opacity: 0.9;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: clamp(56px, 8vw, 96px);
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -12% -10% auto -10%;
+  height: 780px;
+  z-index: -2;
+  background:
+    radial-gradient(42% 38% at 50% 20%, rgba(226, 133, 44, 0.5), transparent 72%),
+    radial-gradient(44% 36% at 66% 6%, rgba(255, 178, 88, 0.24), transparent 70%),
+    radial-gradient(36% 30% at 32% 36%, rgba(140, 72, 26, 0.26), transparent 74%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(245, 238, 229, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 238, 229, 0.055) 1px, transparent 1px);
+  background-size: 84px 84px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(68% 52% at 50% 20%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 76%);
+  mask-image: radial-gradient(68% 52% at 50% 20%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 76%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(40px, 5.4vw, 68px) var(--gutter) 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 232, 204, 0.05);
+  color: #ecdfcd;
+  font-size: 13.5px;
+  letter-spacing: -0.005em;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(237, 161, 63, 0.18);
+}
+
+.hero h1 {
+  max-width: 16ch;
+  margin: 20px auto 0;
+  font-size: clamp(40px, 7.4vw, 86px);
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+}
+
+.accent {
+  color: var(--signal-soft);
+  background: linear-gradient(180deg, #f9d8a4 0%, #efa444 58%, #d07c26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+  max-width: 54ch;
+  margin: 22px auto 0;
+  color: #b7a796;
+  font-size: clamp(15.5px, 1.28vw, 18px);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-meta {
+  margin-top: 16px;
+  color: var(--muted-dim);
+  font-size: 13px;
+}
+
+/* Cihazlar */
+
+.devices {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: clamp(34px, 4.6vw, 58px) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.devices-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 205px);
+  gap: clamp(14px, 2.4vw, 30px);
+  align-items: end;
+  justify-content: center;
+}
+
+.devices-visual::before {
+  content: "";
+  position: absolute;
+  inset: auto 6% -14% 6%;
+  height: 65%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 50% 60%, rgba(237, 161, 63, 0.24), transparent 70%);
+  filter: blur(28px);
+}
+
+.devices figcaption {
+  margin-top: 26px;
+  color: var(--muted-dim);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* Masaüstü penceresi */
+
+.mock-window {
+  overflow: hidden;
+  border: 1px solid rgba(245, 238, 229, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1e1712 0%, #15100c 100%);
+  box-shadow: 0 60px 100px -46px #000, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(245, 238, 229, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mock-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.mock-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(245, 238, 229, 0.17);
+}
+
+.mock-dots i:first-child {
+  background: rgba(237, 161, 63, 0.55);
+}
+
+.mock-title {
+  font-size: 11.5px;
+  color: #b7a897;
+}
+
+.mock-body {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+}
+
+.mock-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-right: 1px solid rgba(245, 238, 229, 0.06);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.side-item {
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: #9c8d7c;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.side-item.is-on {
+  background: rgba(237, 161, 63, 0.16);
+  color: #f3ddbe;
+}
+
+.mock-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.mock-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9c8d7c;
+  font-size: 10.5px;
+}
+
+.mock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid rgba(237, 161, 63, 0.28);
+  border-radius: 999px;
+  background: rgba(237, 161, 63, 0.14);
+  color: #f0cfa0;
+  font-size: 10px;
+}
+
+.mock-chip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.mock-scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 7.2;
+  border-radius: 9px;
+  background:
+    radial-gradient(72% 66% at 74% 16%, rgba(240, 150, 60, 0.32), transparent 60%),
+    radial-gradient(70% 60% at 20% 74%, rgba(94, 122, 142, 0.2), transparent 66%),
+    linear-gradient(180deg, #2b1c12 0%, #17100c 62%, #0b0806 100%);
+}
+
+.mock-scene::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 32% 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 210, 170, 0.28), transparent);
+}
+
+.mock-caption {
+  width: min(88%, 420px);
+  margin: 0 14px 14px;
+  padding: 9px 12px 10px;
+  border-left: 2px solid var(--signal);
+  border-radius: 5px;
+  background: rgba(8, 6, 4, 0.82);
+}
+
+.cap-src {
+  color: #a99a8a;
+  font-size: 10.5px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.cap-tr {
+  margin-top: 3px;
+  color: #fff6ea;
+  font-size: clamp(14px, 1.7vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.mock-foot {
+  display: flex;
+  justify-content: space-between;
+  color: #7e7264;
+  font-size: 10px;
+}
+
+/* Telefon */
+
+.mock-phone {
+  width: 100%;
+  justify-self: center;
+  padding: 6px;
+  border: 1px solid rgba(245, 238, 229, 0.16);
+  border-radius: 26px;
+  background: linear-gradient(160deg, #2d2319 0%, #14100c 100%);
+  box-shadow: 0 50px 80px -34px #000, inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translateY(20px);
+  text-align: left;
+}
+
+.phone-screen {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  aspect-ratio: 9 / 17.4;
+  border-radius: 21px;
+  background: #100c09;
+}
+
+.phone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 0;
+  color: #b7a897;
+  font-size: 9.5px;
+}
+
+.phone-sig {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.phone-sig i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 1px;
+  background: #b7a897;
+}
+
+.phone-sig i:nth-child(2) {
+  height: 7px;
+}
+
+.phone-sig i:nth-child(3) {
+  height: 9px;
+}
+
+.phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px 10px;
+}
+
+.phone-brand {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mock-chip.tiny {
+  padding: 3px 7px;
+  font-size: 9px;
+}
+
+.phone-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 2px 12px 10px;
+}
+
+.phone-list {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.phone-list span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(245, 238, 229, 0.07);
+  color: #9c8d7c;
+  font-size: 9px;
+}
+
+.phone-list span:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.phone-on {
+  color: #f0cfa0;
+  font-weight: 500;
+}
+
+.phone-label {
+  margin-bottom: 4px;
+  color: #8a7c6c;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.phone-label-tr {
+  color: var(--signal);
+}
+
+.phone-en {
+  margin-bottom: 13px;
+  color: #b7a897;
+  font-size: 10.5px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.phone-tr {
+  margin-bottom: 14px;
+  color: #fff6ea;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid rgba(245, 238, 229, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #d8c7b2;
+  font-size: 9.5px;
+}
+
+.phone-play {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--signal);
+}
+
+.phone-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: auto;
+  padding: 10px 0 12px;
+  border-top: 1px solid rgba(245, 238, 229, 0.07);
+}
+
+.phone-tabs i {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(245, 238, 229, 0.18);
+}
+
+.phone-tabs i:first-child {
+  background: var(--signal);
+}
+
+/* Bölümler */
+
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(64px, 7vw, 100px) var(--gutter);
+  scroll-margin-top: 78px;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 14px 56px;
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.section-head h2 {
+  max-width: 20ch;
+  font-size: clamp(30px, 4.4vw, 48px);
+  letter-spacing: -0.04em;
+}
+
+.section-lead {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* Adımlar */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 46px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.steps h3 {
+  margin-bottom: 8px;
+  font-size: 18.5px;
+  letter-spacing: -0.025em;
+}
+
+.steps p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #efd9bb;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Özellikler */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(28px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--line);
+}
+
+.features h3 {
+  margin-bottom: 6px;
+  font-size: 17.5px;
+  letter-spacing: -0.025em;
+}
+
+.features p {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+/* Platformlar */
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.platform {
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.platform-tag {
+  margin-bottom: 10px;
+  color: var(--muted-dim);
+  font-size: 12.5px;
+}
+
+.platform h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.platform p {
+  max-width: 48ch;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.platform-facts {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-facts li {
+  position: relative;
+  padding-left: 16px;
+  color: #b7a796;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.platform-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+  opacity: 0.85;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(237, 161, 63, 0.6);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.16s ease;
+}
+
+.text-link:hover {
+  color: var(--signal-soft);
+}
+
+/* İndirme */
+
+.cta {
+  padding: clamp(72px, 9vw, 124px) var(--gutter);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(58% 90% at 50% 0%, rgba(237, 161, 63, 0.16), transparent 70%);
+  text-align: center;
+  scroll-margin-top: 78px;
+}
+
+.cta h2 {
+  font-size: clamp(34px, 5.2vw, 58px);
+  letter-spacing: -0.045em;
+}
+
+.cta p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* SSS */
+
+.faq {
+  max-width: 840px;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  position: relative;
+  padding: 22px 44px 22px 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+  transition: color 0.16s ease;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "\2212";
+}
+
+.faq summary:hover {
+  color: var(--signal-soft);
+}
+
+.faq details p {
+  max-width: 64ch;
+  padding: 0 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Alt bilgi */
+
+.site-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 40px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 44px var(--gutter) 64px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-dim);
+  font-size: 13.5px;
+}
+
+.foot-brand p {
+  margin-top: 4px;
+}
+
+.site-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-foot nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.site-foot nav a:hover {
+  color: var(--text);
+}
+
+.foot-note {
+  grid-column: 1 / -1;
+  max-width: 72ch;
+  color: #6f6357;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* Hareket */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.badge {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
+}
+
+.hero h1 {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
+}
+
+.hero-lead {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+.hero-actions {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both;
+}
+
+.hero-meta {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.34s both;
+}
+
+.devices {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Duyarlı */
+
+@media (max-width: 960px) {
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .platforms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-nav {
+    display: none;
+  }
+
+  .btn-small {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .devices-visual {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .mock-window {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .mock-side {
+    display: none;
+  }
+
+  .mock-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mock-phone {
+    max-width: 186px;
+    transform: none;
+  }
+
+  .steps,
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    gap: 26px;
+  }
+
+  .site-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-actions .btn {
+    width: min(100%, 348px);
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  .btn-large {
+    width: min(100%, 348px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .badge,
+  .hero h1,
+  .hero-lead,
+  .hero-actions,
+  .hero-meta,
+  .devices {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .text-link,
+  .site-nav a,
+  .faq summary {
+    transition: none;
+  }
+}
+
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#top" translate="no" aria-label="Türkbox ana sayfa">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false">
+        <rect x="2.5" y="7.5" width="27" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="7.5" y="12" width="17" height="2.4" rx="1.2" fill="#EDA13F"/>
+        <rect x="7.5" y="17.2" width="10" height="2.4" rx="1.2" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Türkbox</span>
+    </a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#platformlar">Platformlar</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <a class="btn btn-small" href="#indir">İndir</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="badge"><span class="badge-dot" aria-hidden="true"></span>Artık Windows'ta da</p>
+      <h1>Oyunun altyazısı,<br><span class="accent">artık Türkçe.</span></h1>
+      <p class="hero-lead">
+        Türkbox ekrandaki altyazıyı okur, Türkçeye çevirir ve oyunun üstüne yazar. İstersen
+        seslendirir. Bilgisayarda ve konsolda, oyunu durdurmadan.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/posmakinesi/Turkbox-for-Windows/releases/latest/download/turkboxsetup.exe">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M3.2 5.9 10.5 4.9v6.9H3.2zm8.4-1.2 9.2-1.3v8.4h-9.2zM3.2 13h7.3v6.9L3.2 18.8zm8.4 0h9.2v8.4l-9.2-1.3z"/>
+          </svg>
+          Windows için indir
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/posmakinesi/Turkbox-for-PS-XBOX/releases/latest/download/turkbox.apk">
+          <svg class="btn-mark" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false">
+            <mask id="android-bot-hero">
+              <rect width="64" height="64" fill="#fff"/>
+              <circle cx="26.5" cy="16" r="2.4" fill="#000"/>
+              <circle cx="37.5" cy="16" r="2.4" fill="#000"/>
+            </mask>
+            <g fill="currentColor" mask="url(#android-bot-hero)">
+              <path d="M17 22a15 15 0 0 1 30 0z"/>
+              <path d="M25.5 11.5 21 3.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M38.5 11.5 43 3.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M17.5 26h29v18a5 5 0 0 1-5 5h-19a5 5 0 0 1-5-5z"/>
+              <rect x="11.8" y="27" width="4" height="18" rx="2"/>
+              <rect x="48.2" y="26.5" width="4" height="18.5" rx="2"/>
+              <rect x="22.5" y="52.5" width="4" height="9" rx="2"/>
+              <rect x="37.5" y="52.5" width="4" height="9" rx="2"/>
+            </g>
+          </svg>
+          Android (PS/XBOX) için indir
+        </a>
+      </div>
+      <p class="hero-meta">Ücretsiz · Hesap gerekmez · Windows 10/11 ve Android 8+</p>
+    </div>
+
+    <figure class="devices">
+      <div class="devices-visual" aria-hidden="true">
+        <div class="mock mock-window">
+          <div class="mock-bar">
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span class="mock-title" translate="no">Türkbox · Çeviri</span>
+          </div>
+          <div class="mock-body">
+            <aside class="mock-side">
+              <span class="side-item is-on">Çeviri / Dublaj</span>
+              <span class="side-item">API anahtarları</span>
+              <span class="side-item">Altyazı ayarları</span>
+              <span class="side-item">Tema</span>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-toolbar">
+                <span class="mock-source">Kaynak · Ekran 1</span>
+                <span class="mock-chip"><i></i>Çeviri açık</span>
+              </div>
+              <div class="mock-scene">
+                <div class="mock-caption">
+                  <p class="cap-src" lang="en">We don't have much time.</p>
+                  <p class="cap-tr">Fazla vaktimiz yok.</p>
+                </div>
+              </div>
+              <div class="mock-foot">
+                <span>Bant 1200 × 90</span>
+                <span>F8 · katman aç/kapat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock mock-phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span>20:41</span>
+              <span class="phone-sig"><i></i><i></i><i></i></span>
+            </div>
+            <div class="phone-head">
+              <span class="phone-brand" translate="no">Türkbox</span>
+              <span class="mock-chip tiny"><i></i>Canlı</span>
+            </div>
+            <div class="phone-body">
+              <div>
+                <p class="phone-label">Ekranda</p>
+                <p class="phone-en" lang="en">“We don't have much time.”</p>
+              </div>
+              <div>
+                <p class="phone-label phone-label-tr">Türkçe</p>
+                <p class="phone-tr">“Fazla vaktimiz yok.”</p>
+                <div class="phone-row">
+                  <span class="phone-play"></span>
+                  <span>Dublaj · Doğal ses</span>
+                </div>
+              </div>
+              <div class="phone-list">
+                <span>DeepL bağlı<b class="phone-on">Açık</b></span>
+                <span>Otomatik dublaj<b class="phone-on">Açık</b></span>
+              </div>
+            </div>
+            <div class="phone-tabs"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="nasil">
+    <div class="section-head">
+      <h2>Üç adım, sonra hep aynı</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Oyunu altyazıyla aç</h3>
+        <p>Oyunun kendi altyazısını aç. Türkbox yazıyı ekrandan okur; oyun dosyası, mod veya dil ayarı gerekmez.</p>
+      </li>
+      <li>
+        <h3>Altyazı bandını seç</h3>
+        <p>Bilgisayarda <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> ile bandı işaretle. Konsolda telefon uygulamasında alanı seç; kamera modu da var.</p>
+      </li>
+      <li>
+        <h3>Oynamaya devam et</h3>
+        <p>Türkçe satır oyunun üstünde belirir. <kbd>F8</kbd> katmanı açar kapatır, tekrar eden replikler anında gelir.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="ozellikler">
+    <div class="section-head">
+      <h2>Oyunu durdurmadan çalışır</h2>
+    </div>
+    <ul class="features">
+      <li>
+        <h3>Anlık çeviri</h3>
+        <p>Yakalama 250 ms'de bir çalışır ve çeviriyi beklemez. Ekrana gelen son satır her zaman kazanır.</p>
+      </li>
+      <li>
+        <h3>DeepL, Google yedeğiyle</h3>
+        <p>Anahtarını eklersen DeepL çevirir; kota biter veya hata olursa Google otomatik devreye girer. Anahtarsız da çalışır.</p>
+      </li>
+      <li>
+        <h3>Türkçe dublaj</h3>
+        <p>ElevenLabs yapay sesleri ya da Windows'un ücretsiz Türkçe sesi. Doğal, hızlı-parlak ve yavaş-net profilleri.</p>
+      </li>
+      <li>
+        <h3>Tekrar hafızası</h3>
+        <p>Çevrilen her satır bellekte kalır. Aynı replik tekrar geldiğinde ağa gitmeden anında döner.</p>
+      </li>
+      <li>
+        <h3>Ekrandan okur</h3>
+        <p>OCR yalnızca seçtiğin bandı okur; HUD yazıları, yarım harfler ve çöp karakterler çeviriye gitmeden ayıklanır.</p>
+      </li>
+      <li>
+        <h3>Oyunu bozmayan katman</h3>
+        <p>Altyazı penceresi tıklamaları geçirir, odak almaz, görev çubuğunda görünmez. Tam ekrandan çıkmazsın.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="platformlar">
+    <div class="section-head">
+      <h2>İki platform, aynı uygulama</h2>
+    </div>
+    <div class="platforms">
+      <article class="platform">
+        <p class="platform-tag">Windows 10 / 11 · 64 bit</p>
+        <h3>Bilgisayarda oyna</h3>
+        <p>
+          Kurulum dosyası ya da kurulumsuz klasör. Telefon, TV veya eşleştirme gerekmez: ekran
+          yakalama, OCR, çeviri, altyazı katmanı ve dublaj aynı bilgisayarda çalışır.
+        </p>
+        <ul class="platform-facts">
+          <li>Tek ekranda kurulum, F8 ile aç/kapat</li>
+          <li>Yazı boyutu, renk ve konum canlı önizlemeli</li>
+          <li>API anahtarları Windows DPAPI ile şifreli</li>
+        </ul>
+        <a class="text-link" href="https://github.com/posmakinesi/Turkbox-for-Windows/releases/latest/download/turkboxsetup.exe">Windows sürümünü indir</a>
+      </article>
+
+      <article class="platform">
+        <p class="platform-tag">Android 8+ · Android TV, Google TV, Tizen, webOS</p>
+        <h3>Konsolda oyna</h3>
+        <p>
+          Telefon PS veya Xbox Remote Play görüntüsünü okur. Android/Google TV, Samsung Smart TV ve
+          WebOS destekler.
+        </p>
+        <ul class="platform-facts">
+          <li>Android TV / Google TV için ayrı Türkbox TV uygulaması</li>
+          <li>Ekran yakalama veya kamera ile altyazı okuma</li>
+          <li>Oyun sözlüğü, konuşmacı eşleştirme, tekrar hafızası</li>
+          <li>Çevrimdışı çeviri ve canlı dublaj</li>
+        </ul>
+        <a class="text-link" href="https://github.com/posmakinesi/Turkbox-for-PS-XBOX/releases">APK'yı indir</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" id="indir">
+    <h2>Kur, oyna, anla.</h2>
+    <p>Windows kurulumu iki dakika, APK tek dosya. Hesap açman gerekmez.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-large" href="https://github.com/posmakinesi/Turkbox-for-Windows/releases/latest/download/turkboxsetup.exe">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3.2 5.9 10.5 4.9v6.9H3.2zm8.4-1.2 9.2-1.3v8.4h-9.2zM3.2 13h7.3v6.9L3.2 18.8zm8.4 0h9.2v8.4l-9.2-1.3z"/>
+        </svg>
+        Windows için indir
+      </a>
+      <a class="btn btn-ghost btn-large" href="https://github.com/posmakinesi/Turkbox-for-PS-XBOX/releases/latest/download/turkbox.apk">
+        <svg class="btn-mark" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false">
+          <mask id="android-bot-cta">
+            <rect width="64" height="64" fill="#fff"/>
+            <circle cx="26.5" cy="16" r="2.4" fill="#000"/>
+            <circle cx="37.5" cy="16" r="2.4" fill="#000"/>
+          </mask>
+          <g fill="currentColor" mask="url(#android-bot-cta)">
+            <path d="M17 22a15 15 0 0 1 30 0z"/>
+            <path d="M25.5 11.5 21 3.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M38.5 11.5 43 3.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M17.5 26h29v18a5 5 0 0 1-5 5h-19a5 5 0 0 1-5-5z"/>
+            <rect x="11.8" y="27" width="4" height="18" rx="2"/>
+            <rect x="48.2" y="26.5" width="4" height="18.5" rx="2"/>
+            <rect x="22.5" y="52.5" width="4" height="9" rx="2"/>
+            <rect x="37.5" y="52.5" width="4" height="9" rx="2"/>
+          </g>
+        </svg>
+        Android (PS/XBOX) için indir
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="sss">
+    <div class="section-head">
+      <h2>Sık sorulanlar</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Türkbox oyunun dosyalarını değiştirir mi?</summary>
+        <p>Hayır. Oyunun kendi altyazısı ekrandan okunur; oyun dosyalarına, konsola veya hesabına erişilmez.</p>
+      </details>
+      <details>
+        <summary>Ekran görüntülerim bir yere gidiyor mu?</summary>
+        <p>Hayır. OCR ve görüntü işleme cihazında kalır. Yalnızca çevrilecek metin seçtiğin çeviri servisine, dublaj metni ElevenLabs'e gönderilir.</p>
+      </details>
+      <details>
+        <summary>Altyazısı olmayan oyunda çalışır mı?</summary>
+        <p>Hayır. Türkbox ekranda görünen yazıyı okur; altyazı kapalıysa veya ekranda yazı yoksa çevrilecek bir şey de yoktur.</p>
+      </details>
+      <details>
+        <summary>Hangi sürüm bana uygun?</summary>
+        <p>Bilgisayarda oynuyorsan Windows kurulumunu, PlayStation ya da Xbox'ta oynuyorsan Android APK'yı ve TV alıcısını kullan. İkisi aynı uygulamanın iki sürümü.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-brand">
+    <span class="brand-name" translate="no">Türkbox</span>
+    <p>Oyun altyazıları için Türkçe katman.</p>
+  </div>
+  <nav aria-label="Alt bağlantılar">
+    <a href="https://github.com/posmakinesi/Turkbox-for-Windows">Windows deposu</a>
+    <a href="https://github.com/posmakinesi/Turkbox-for-PS-XBOX">PS / Xbox deposu</a>
+    <a href="#top">Başa dön</a>
+  </nav>
+  <p class="foot-note">
+    Türkbox bağımsız bir yardımcı uygulamadır; Microsoft, Sony, Samsung veya LG ile resmî bir bağı
+    yoktur. İndirmeler doğrudan GitHub sürümlerinden yapılır; site çerez ve izleme kodu kullanmaz.
+  </p>
+</footer>
+
+<script>
+  (function () {
+    var nodes = document.querySelectorAll('.section-head, .steps > li, .features > li, .platform, .cta h2, .faq details');
+    if (!('IntersectionObserver' in window)) return;
+    nodes.forEach(function (node) { node.classList.add('reveal'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (node) { io.observe(node); });
+  })();
+</script>
+</body>
+</html>
