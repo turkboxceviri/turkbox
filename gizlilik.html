@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0A08">
+<title>Gizlilik Politikası — Türkbox</title>
+<meta name="description" content="Türkbox Android uygulamasının gizlilik politikası: hangi veriler cihazda kalır, reklamlar için Start.io ile neler paylaşılır, hangi izinler neden istenir.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23100C09'/%3E%3Crect x='4' y='8.2' width='24' height='15.6' rx='3.9' fill='none' stroke='%23C0BCB7' stroke-width='2'/%3E%3Crect x='8.8' y='12.5' width='14.4' height='2.2' rx='1.1' fill='%23EBA23D'/%3E%3Crect x='9' y='16.9' width='8.1' height='2.2' rx='1.1' fill='%23C0BCB7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #0d0a08;
+  --panel: #17110d;
+  --text: #f5eee5;
+  --muted: #b3a494;
+  --muted-dim: #82756a;
+  --line: rgba(245, 238, 229, 0.1);
+  --line-strong: rgba(245, 238, 229, 0.18);
+  --signal: #eda13f;
+  --font: "Instrument Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px) 96px; }
+header.top {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+  padding: 22px 0;
+}
+.top-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand svg { display: block; }
+.brand-name { font-weight: 600; letter-spacing: 0.01em; }
+.top a.back { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top a.back:hover { color: var(--text); }
+h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+.updated { color: var(--muted-dim); font-size: 13.5px; margin: 0 0 32px; }
+.lede { color: var(--muted); margin: 0 0 32px; }
+h2 {
+  font-size: 19px;
+  margin: 40px 0 10px;
+  letter-spacing: -0.005em;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+h2:first-of-type { border-top: 0; padding-top: 0; }
+h3 { font-size: 15px; margin: 22px 0 6px; color: var(--signal); }
+p, li { color: var(--muted); }
+strong { color: var(--text); font-weight: 600; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+a { color: var(--signal); }
+.note {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--muted); }
+th { color: var(--text); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radius: 5px; color: var(--text); overflow-wrap: anywhere; }
+footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; color: var(--muted-dim); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">
+      <svg width="34" height="24" viewBox="0 0 110 72" aria-hidden="true">
+        <rect x="4.5" y="4.5" width="101" height="63" rx="13.5" fill="none" stroke="#C0BCB7" stroke-width="9"/>
+        <rect x="22" y="20" width="66" height="10" rx="5" fill="#EBA23D"/>
+        <rect x="23" y="40" width="37" height="10" rx="5" fill="#C0BCB7"/>
+      </svg>
+      <span class="brand-name" translate="no">Türkbox</span>
+    </a>
+    <a class="back" href="index.html">← Siteye dön</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Gizlilik Politikası</h1>
+  <p class="updated">Son güncelleme: 3 Aralık 2026 · Android uygulaması sürüm 1.0 ve sonrası için geçerlidir.</p>
+
+  <p class="lede">
+    Bu politika, <strong>Türkbox</strong> Android uygulamasının (paket adı
+    <code>com.gamesubtitletranslator</code>) hangi verileri işlediğini, hangilerinin yalnız cihazda
+    kaldığını ve reklamlar için hangi bilgilerin reklam ortağımızla paylaşıldığını açıklar.
+    Kısa sürüm: <strong>hesap yok, kendi sunucumuz yok, çeviri metinleri reklam ortağına gitmez.</strong>
+  </p>
+
+  <div class="note">
+    <strong>Özet</strong>
+    <ul>
+      <li>Cihazda kalanlar: seçtiğin altyazı alanı, oyun/diyalog kataloğu, konuşmacı imzaları, üretilmiş dublaj sesleri, ayarların ve API anahtarların.</li>
+      <li>Ekran görüntüleri ve kamera kareleri <strong>kaydedilmez</strong>; yalnızca cihaz üzerinde metne çevrilir.</li>
+      <li>Reklamlar için: reklam kimliği (AD_ID), IP adresi, cihaz ve uygulama bilgisi <strong>Start.io</strong> ile paylaşılır. Bu yurt dışına aktarım için ilk açılışta açık rıza sorulur; onay vermezsen reklamlar kişiselleştirilmeden gösterilir.</li>
+      <li>İsteğe bağlı bulut özelliklerini sen açarsan: tanınan altyazı metni DeepL'e, seslendirilecek Türkçe metin ElevenLabs'e gider.</li>
+      <li>Kendi sunucumuza hiçbir veri gönderilmez; uygulama senin adına hesap açmaz ve reklam dışında izleme yapmaz.</li>
+    </ul>
+  </div>
+
+  <h2>1. Veri sorumlusu ve iletişim</h2>
+  <p>
+    Uygulama bağımsız bir geliştirici tarafından yayınlanmaktadır. Gizlilikle ilgili sorular, veri
+    silme talepleri ve şikâyetler için GitHub deposunun sorun (issue) bölümünü kullanabilirsin:
+    <a href="https://github.com/posmakinesi/Turkbox-for-PS-XBOX">github.com/posmakinesi/Turkbox-for-PS-XBOX</a>.
+  </p>
+
+  <h2>2. Cihazda kalan veriler</h2>
+  <p>Aşağıdakiler yalnızca telefonunun özel uygulama alanında tutulur, hiçbir sunucuya yüklenmez:</p>
+  <ul>
+    <li>Seçtiğin ve boyutlandırdığın altyazı alanı ile ekran/görünüm ayarların.</li>
+    <li>Oyun diyalog kataloğu, sözlük (terim) kayıtları, çeviri belleği ve konuşmacı ses imzaları.</li>
+    <li>Katalog kayıt modunda üretilen dublaj ses dosyaları.</li>
+    <li>DeepL ve ElevenLabs API anahtarların; Android Keystore ile şifrelenir, APK içinde yer almaz.</li>
+    <li>Tanılama raporu: yalnızca sen “paylaş” düğmesine bastığında, seçtiğin uygulamaya metin olarak aktarılır.</li>
+  </ul>
+  <p>
+    Uygulama verilerini silmek için Android ayarlarından Türkbox'ın depolama alanını temizlemen ya da
+    uygulamayı kaldırman yeterlidir. Bu işlem yukarıdaki tüm yerel kayıtları siler.
+  </p>
+
+  <h2>3. Ekran yakalama, kamera ve mikrofon</h2>
+  <ul>
+    <li><strong>Ekran yakalama:</strong> Android'in kendi onay penceresiyle, yalnızca sen başlattığında çalışır. Kareler cihazda OCR ile okunur, kaydedilmez ve yüklenmez. Yakalama, bildirimdeki düğmeyle veya uygulamayı kapatınca durur.</li>
+    <li><strong>Kamera:</strong> “Kamerayla altyazı oku” modunda, yalnızca açıkken. Görüntü cihazda işlenir, saklanmaz; ağ üzerinden gönderilmez.</li>
+    <li><strong>Mikrofon:</strong> yalnızca Türkçe dublaj özelliğinde oyun sesini ve konuşmacı örneklerini kaydetmek için, sen başlattığında kullanılır. Kayıtlar cihazda kalır.</li>
+    <li><strong>Diğer uygulamaların üzerinde gösterme:</strong> altyazı alanını oyunun üzerine çizmek için istenir.</li>
+  </ul>
+
+  <h2>4. Reklamlar ve Start.io</h2>
+  <p>
+    Uygulama ücretsiz kalabilsin diye ana ekranın altında bir reklam alanı (banner) gösterilir.
+    Reklamlar <strong>Start.io</strong> (eski adı StartApp) reklam ağı tarafından sağlanır. Reklam
+    alanı yüklenirken Start.io SDK'sı cihazından şu bilgileri toplayıp işleyebilir:
+  </p>
+  <ul>
+    <li>Reklam kimliği (Android Advertising ID / <code>AD_ID</code>) ve buna bağlı kişiselleştirme verileri,</li>
+    <li>IP adresi ve yaklaşık konum (IP'den türetilen),</li>
+    <li>Cihaz özellikleri (model, işletim sistemi sürümü, dil, saat dilimi, ağ/Wi-Fi bilgisi, operatör),</li>
+    <li>Reklamın gösterildiği uygulamanın adı ve reklam etkileşimleri (gösterim, tıklama).</li>
+  </ul>
+  <p>
+    Bu veriler Start.io tarafından reklam seçimi, ölçüm ve sahtekârlık önleme amacıyla işlenir;
+    Start.io'nun kendi gizlilik politikasına tabidir:
+    <a href="https://www.start.io/policy/privacy-policy/">start.io/policy/privacy-policy</a>.
+    <strong>Türkbox, altyazı metnini, ekran görüntüsünü, ses kayıtlarını veya API anahtarlarını
+    reklam ortağına göndermez.</strong>
+  </p>
+  <h3>Yurt dışına aktarım ve açık rıza (KVKK m. 9)</h3>
+  <p>
+    Start.io Inc. <strong>Amerika Birleşik Devletleri</strong>'nde yerleşiktir; yukarıdaki reklam
+    verileri bu nedenle yurt dışına aktarılır. KVKK m. 9 uyarınca bu aktarım açık rızanı gerektirdiği
+    için uygulama <strong>ilk açılışta bir onay ekranı</strong> gösterir:
+  </p>
+  <ul>
+    <li><strong>Onay ver</strong> — reklam kimliğin ve cihaz bilgilerin ilgi alanına dayalı reklam seçimi için kullanılır.</li>
+    <li><strong>Reddet</strong> — reklam yine gösterilir, ancak <strong>kişiselleştirilmeden</strong> sunulur; reklam kimliğin ilgi alanı profili oluşturmak için kullanılmaz.</li>
+  </ul>
+  <p>
+    Onay vermek uygulamayı kullanmanın şartı değildir; reddetsen de çeviri, dublaj, TV aktarımı ve
+    diğer tüm özellikler aynı şekilde çalışır. Reklam alanı yalnızca bu seçim yapıldıktan sonra
+    oluşturulur; yani seçim yapılmadan reklam isteği gönderilmez.
+  </p>
+  <p>
+    Kararını istediğin zaman uygulamadaki <em>Uygulama hakkında → Reklamlar ve gizlilik</em>
+    bölümünden <strong>Reklam tercihini değiştir</strong> düğmesiyle değiştirebilir veya verdiğin
+    onayı geri alabilirsin; geri aldığında reklamlar kişiselleştirilmeden gösterilmeye devam eder.
+    Ayrıca Android ayarlarından <em>Google → Reklamlar</em> bölümünde reklam kimliğini
+    sıfırlayabilir veya kişiselleştirilmiş reklamları kapatabilirsin.
+  </p>
+  <p>
+    Avrupa Birliği'nde (GDPR) de aynı ekran rıza beyanı olarak kullanılır; reddedersen
+    kişiselleştirilmemiş reklam gösterilir ve reklamlar çalışmaya devam eder.
+  </p>
+
+  <h2>5. İsteğe bağlı bulut özellikleri</h2>
+  <p>
+    Varsayılan çeviri <strong>cihaz üzerinde</strong> çalışan ML Kit modelidir ve internet gerektirmez.
+    Aşağıdaki özellikler yalnızca sen anahtar girip açtığında devreye girer:
+  </p>
+  <table>
+    <tr><th>Hizmet</th><th>Gönderilen veri</th><th>Ne zaman</th></tr>
+    <tr><td>DeepL (isteğe bağlı)</td><td>Tanınan İngilizce altyazı metni</td><td>DeepL anahtarı girildiğinde, çeviri sırasında</td></tr>
+    <tr><td>ElevenLabs (isteğe bağlı)</td><td>Seslendirilecek Türkçe metin</td><td>ElevenLabs anahtarı girildiğinde, dublaj üretirken</td></tr>
+    <tr><td>GitHub</td><td>Sürüm denetimi isteği (IP adresin görünür)</td><td>Uygulama açılışında ve “güncellemeyi denetle” dediğinde</td></tr>
+    <tr><td>Start.io</td><td>Yukarıdaki reklam verileri</td><td>Reklam alanı yüklendiğinde</td></tr>
+  </table>
+  <p>Android'in yerleşik metin okuma (TTS) motoru kullanıldığında ses cihazda üretilir.</p>
+
+  <h2>6. İstenen izinler ve nedenleri</h2>
+  <table>
+    <tr><th>İzin</th><th>Amaç</th></tr>
+    <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Reklam yükleme, isteğe bağlı DeepL/ElevenLabs, güncelleme denetimi, telefon–TV bağlantısı</td></tr>
+    <tr><td><code>CAMERA</code></td><td>Kamerayla altyazı okuma</td></tr>
+    <tr><td><code>RECORD_AUDIO</code></td><td>Dublaj için oyun sesi ve konuşmacı örnekleri</td></tr>
+    <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>Altyazı alanını oyunun üzerinde gösterme</td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>, <code>POST_NOTIFICATIONS</code></td><td>Ekran yakalama oturumunu bildirimle sürdürme ve durdurma</td></tr>
+    <tr><td><code>AD_ID</code>, <code>ACCESS_WIFI_STATE</code>, <code>WAKE_LOCK</code></td><td>Reklam kimliği (yalnız açık rıza verildiğinde kişiselleştirme için) ve reklam ağı gereksinimleri; yakalama sırasında uyanık kalma</td></tr>
+    <tr><td><code>REQUEST_INSTALL_PACKAGES</code></td><td>Yeni sürüm APK'sını indirip Android'in kurulum onayına sunma (kurulumu sen onaylarsın)</td></tr>
+  </table>
+
+  <h2>7. Saklama ve silme</h2>
+  <p>
+    Yerel veriler sen silene kadar cihazda kalır. Katalog kayıt modundaki ses örnekleri varsayılan
+    olarak işlem tamamlanınca silinir; saklama seçeneğini açarsan korunur ve oyun bazında elle
+    silebilirsin. Reklam verileri Start.io tarafından kendi saklama politikasına göre tutulur.
+  </p>
+
+  <h2>8. Çocukların gizliliği</h2>
+  <p>
+    Türkbox çocuklara yönelik bir uygulama değildir ve 13 yaşın (Avrupa Birliği'nde 16 yaşın)
+    altındaki kullanıcılardan bilerek veri toplamaz. Çocuklara yönelik kullanım söz konusuysa
+    uygulama bu amaçla kullanılmamalıdır.
+  </p>
+
+  <h2>9. Haklarınız</h2>
+  <p>
+    KVKK m. 11 ve GDPR kapsamında; kişisel verilerinin işlenip işlenmediğini öğrenme, bilgi talep
+    etme, düzeltme, silme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına
+    sahipsin. Türkbox kendi sunucusunda kişisel veri tutmadığı için uygulamaya ilişkin talepler
+    yukarıdaki iletişim kanalından iletilir; reklam verileri için Start.io'ya başvurabilirsin.
+  </p>
+  <p>
+    Reklam verilerinin yurt dışına aktarımı için verdiğin açık rızayı dilediğin zaman geri
+    alabilirsin (KVKK m. 7 ve m. 11); geri alma, o ana kadar yapılan işlemleri etkilemez.
+  </p>
+
+  <h2>10. Değişiklikler</h2>
+  <p>
+    Bu politika güncellendiğinde sayfanın üstündeki tarih değişir ve önemli değişiklikler uygulama
+    içindeki “Uygulama hakkında” bölümünde duyurulur.
+  </p>
+
+  <footer class="bot">
+    Türkbox bağımsız bir yardımcı uygulamadır; Microsoft, Sony, Samsung, LG, Start.io veya Google ile
+    resmî bir bağı yoktur. Bu sayfa çerez ve izleme kodu kullanmaz.
+  </footer>
+</main>
+</body>
+</html>
