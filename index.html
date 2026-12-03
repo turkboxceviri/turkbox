@@ -12,7 +12,7 @@
 <meta property="og:description" content="Ekrandaki altyazıyı okur, Türkçesini oyunun üstüne yazar, istersen seslendirir. Windows ve Android.">
 <meta property="og:url" content="https://posmakinesi.github.io/Turkbox-for-PS-XBOX/">
 <link rel="canonical" href="https://posmakinesi.github.io/Turkbox-for-PS-XBOX/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120E0B'/%3E%3Crect x='7' y='11' width='18' height='3' rx='1.5' fill='%23EDA13F'/%3E%3Crect x='7' y='17' width='12' height='3' rx='1.5' fill='%23F5EEE5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23100C09'/%3E%3Crect x='4' y='8.2' width='24' height='15.6' rx='3.9' fill='none' stroke='%23C0BCB7' stroke-width='2'/%3E%3Crect x='8.8' y='12.5' width='14.4' height='2.2' rx='1.1' fill='%23EBA23D'/%3E%3Crect x='9' y='16.9' width='8.1' height='2.2' rx='1.1' fill='%23C0BCB7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -142,13 +142,28 @@ a {
 }
 
 .brand-mark {
+  flex: none;
   color: rgba(245, 238, 229, 0.78);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .brand-name {
   font-weight: 600;
-  font-size: 18px;
+  font-size: 17px;
+  line-height: 1.1;
   letter-spacing: -0.015em;
+}
+
+.brand-tagline {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--muted-dim);
 }
 
 .site-nav {
@@ -1180,12 +1195,15 @@ kbd {
 <header class="site-head">
   <div class="head-inner">
     <a class="brand" href="#top" translate="no" aria-label="Türkbox ana sayfa">
-      <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false">
-        <rect x="2.5" y="7.5" width="27" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
-        <rect x="7.5" y="12" width="17" height="2.4" rx="1.2" fill="#EDA13F"/>
-        <rect x="7.5" y="17.2" width="10" height="2.4" rx="1.2" fill="currentColor"/>
+      <svg class="brand-mark" viewBox="0 0 110 72" width="34" height="22" aria-hidden="true" focusable="false">
+        <rect x="4.5" y="4.5" width="101" height="63" rx="13.5" fill="none" stroke="#C0BCB7" stroke-width="9"/>
+        <rect x="22" y="20" width="66" height="10" rx="5" fill="#EBA23D"/>
+        <rect x="23" y="40" width="37" height="10" rx="5" fill="#C0BCB7"/>
       </svg>
-      <span class="brand-name">Türkbox</span>
+      <span class="brand-text">
+        <span class="brand-name">Türkbox</span>
+        <span class="brand-tagline">Oyunlarda anlık çeviri</span>
+      </span>
     </a>
     <nav class="site-nav" aria-label="Ana menü">
       <a href="#nasil">Nasıl çalışır</a>
