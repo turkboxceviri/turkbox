@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0A08">
 <title>Gizlilik Politikası — Türkbox</title>
-<meta name="description" content="Türkbox Android uygulamasının gizlilik politikası: hangi veriler cihazda kalır, reklamlar için Start.io ile neler paylaşılır, hangi izinler neden istenir.">
+<meta name="description" content="Türkbox Android uygulamasının gizlilik politikası: hangi veriler cihazda kalır, reklamlar için Start.io ve yedek reklam ağıyla neler paylaşılır, hangi izinler neden istenir.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23100C09'/%3E%3Crect x='4' y='8.2' width='24' height='15.6' rx='3.9' fill='none' stroke='%23C0BCB7' stroke-width='2'/%3E%3Crect x='8.8' y='12.5' width='14.4' height='2.2' rx='1.1' fill='%23EBA23D'/%3E%3Crect x='9' y='16.9' width='8.1' height='2.2' rx='1.1' fill='%23C0BCB7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
 
 <main class="wrap">
   <h1>Gizlilik Politikası</h1>
-  <p class="updated">Son güncelleme: 3 Aralık 2026 · Android uygulaması sürüm 1.0 ve sonrası için geçerlidir.</p>
+  <p class="updated">Son güncelleme: 5 Aralık 2026 · Android uygulaması sürüm 1.1 ve sonrası için geçerlidir.</p>
 
   <p class="lede">
     Bu politika, <strong>Türkbox</strong> Android uygulamasının (paket adı
@@ -119,7 +119,7 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
     <ul>
       <li>Cihazda kalanlar: seçtiğin altyazı alanı, oyun/diyalog kataloğu, konuşmacı imzaları, üretilmiş dublaj sesleri, ayarların ve API anahtarların.</li>
       <li>Ekran görüntüleri ve kamera kareleri <strong>kaydedilmez</strong>; yalnızca cihaz üzerinde metne çevrilir.</li>
-      <li>Reklamlar için: reklam kimliği (AD_ID), IP adresi, cihaz ve uygulama bilgisi <strong>Start.io</strong> ile paylaşılır. Bu yurt dışına aktarım için ilk açılışta açık rıza sorulur; onay vermezsen reklamlar kişiselleştirilmeden gösterilir.</li>
+      <li>Reklamlar için: reklam kimliği (AD_ID), IP adresi, cihaz ve uygulama bilgisi <strong>Start.io</strong> ile paylaşılır. Start.io alanı dolduramazsa yedek reklam ağı <strong>Adsterra</strong> devreye girer; o alanda IP adresi, cihaz/WebView bilgisi ve reklam etkileşimleri Adsterra'ya gider. Bu yurt dışına aktarım için ilk açılışta açık rıza sorulur; onay vermezsen reklamlar kişiselleştirilmeden gösterilir.</li>
       <li>İsteğe bağlı bulut özelliklerini sen açarsan: tanınan altyazı metni DeepL'e, seslendirilecek Türkçe metin ElevenLabs'e gider.</li>
       <li>Kendi sunucumuza hiçbir veri gönderilmez; uygulama senin adına hesap açmaz ve reklam dışında izleme yapmaz.</li>
     </ul>
@@ -154,11 +154,12 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
     <li><strong>Diğer uygulamaların üzerinde gösterme:</strong> altyazı alanını oyunun üzerine çizmek için istenir.</li>
   </ul>
 
-  <h2>4. Reklamlar ve Start.io</h2>
+  <h2>4. Reklamlar, Start.io ve yedek reklam ağı</h2>
   <p>
     Uygulama ücretsiz kalabilsin diye ana ekranın altında bir reklam alanı (banner) gösterilir.
-    Reklamlar <strong>Start.io</strong> (eski adı StartApp) reklam ağı tarafından sağlanır. Reklam
-    alanı yüklenirken Start.io SDK'sı cihazından şu bilgileri toplayıp işleyebilir:
+    Reklamlar öncelikle <strong>Start.io</strong> (eski adı StartApp) reklam ağı tarafından
+    sağlanır. Reklam alanı yüklenirken Start.io SDK'sı cihazından şu bilgileri toplayıp
+    işleyebilir:
   </p>
   <ul>
     <li>Reklam kimliği (Android Advertising ID / <code>AD_ID</code>) ve buna bağlı kişiselleştirme verileri,</li>
@@ -173,6 +174,26 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
     <strong>Türkbox, altyazı metnini, ekran görüntüsünü, ses kayıtlarını veya API anahtarlarını
     reklam ortağına göndermez.</strong>
   </p>
+  <h3>Yedek reklam ağı (Adsterra)</h3>
+  <p>
+    Start.io reklam alanını dolduramazsa (dolum yok), uygulama aynı alanda <strong>Adsterra</strong>
+    ağının HTML/JS banner etiketini gösterir. Etiket ayrı bir SDK olarak değil, uygulamanın
+    içindeki gömülü bir WebView'de çalışır. Bu sırada Adsterra ve reklamverenleri IP adresini,
+    cihaz ve tarayıcı (WebView) bilgilerini, dil/saat dilimi ayarlarını ve reklam
+    etkileşimlerini (gösterim, tıklama) işleyebilir; WebView içinde çerez veya yerel depolama
+    kullanabilir. Tıklanan reklam bağlantısı uygulamanın içinde değil, cihazın varsayılan
+    tarayıcısında açılır. Adsterra'nın kendi politikası:
+    <a href="https://adsterra.com/privacy-policy/">adsterra.com/privacy-policy</a>.
+    Bu alan reklam alanıyla aynı açık rıza kararına tabidir: rıza ekranı yanıtlanmadan yedek ağ
+    etiketi de yüklenmez.
+  </p>
+  <p>
+    Reklam ortağının panelinde reklam türü izni açıkken <strong>yetişkin içerikli reklamlar</strong>
+    da sunulabilir; bu tür reklamlar 18 yaşından küçük kullanıcılara yönelik değildir ve uygulama
+    çocuklara yönelik değildir (bkz. bölüm 8). Bu izin reklam ortağının panelinden kapatıldığında
+    yalnızca genel izleyiciye uygun reklamlar gösterilir.
+  </p>
+
   <h3>Yurt dışına aktarım ve açık rıza (KVKK m. 9)</h3>
   <p>
     Start.io Inc. <strong>Amerika Birleşik Devletleri</strong>'nde yerleşiktir; yukarıdaki reklam
@@ -211,6 +232,7 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
     <tr><td>ElevenLabs (isteğe bağlı)</td><td>Seslendirilecek Türkçe metin</td><td>ElevenLabs anahtarı girildiğinde, dublaj üretirken</td></tr>
     <tr><td>GitHub</td><td>Sürüm denetimi isteği (IP adresin görünür)</td><td>Uygulama açılışında ve “güncellemeyi denetle” dediğinde</td></tr>
     <tr><td>Start.io</td><td>Yukarıdaki reklam verileri</td><td>Reklam alanı yüklendiğinde</td></tr>
+    <tr><td>Adsterra (yedek)</td><td>IP adresi, cihaz/WebView bilgisi, reklam etkileşimleri, WebView çerezleri</td><td>Start.io alanı dolduramadığında banner yüklenirken</td></tr>
   </table>
   <p>Android'in yerleşik metin okuma (TTS) motoru kullanıldığında ses cihazda üretilir.</p>
 
@@ -230,7 +252,8 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
   <p>
     Yerel veriler sen silene kadar cihazda kalır. Katalog kayıt modundaki ses örnekleri varsayılan
     olarak işlem tamamlanınca silinir; saklama seçeneğini açarsan korunur ve oyun bazında elle
-    silebilirsin. Reklam verileri Start.io tarafından kendi saklama politikasına göre tutulur.
+    silebilirsin. Reklam verileri Start.io ve (yedek ağ devreye girdiğinde) Adsterra tarafından
+    kendi saklama politikalarına göre tutulur.
   </p>
 
   <h2>8. Çocukların gizliliği</h2>
@@ -245,7 +268,8 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
     KVKK m. 11 ve GDPR kapsamında; kişisel verilerinin işlenip işlenmediğini öğrenme, bilgi talep
     etme, düzeltme, silme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına
     sahipsin. Türkbox kendi sunucusunda kişisel veri tutmadığı için uygulamaya ilişkin talepler
-    yukarıdaki iletişim kanalından iletilir; reklam verileri için Start.io'ya başvurabilirsin.
+    yukarıdaki iletişim kanalından iletilir; reklam verileri için Start.io'ya, yedek ağ üzerinden
+    gösterilen reklamlar için Adsterra'ya başvurabilirsin.
   </p>
   <p>
     Reklam verilerinin yurt dışına aktarımı için verdiğin açık rızayı dilediğin zaman geri
@@ -259,8 +283,8 @@ footer.bot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 2
   </p>
 
   <footer class="bot">
-    Türkbox bağımsız bir yardımcı uygulamadır; Microsoft, Sony, Samsung, LG, Start.io veya Google ile
-    resmî bir bağı yoktur. Bu sayfa çerez ve izleme kodu kullanmaz.
+    Türkbox bağımsız bir yardımcı uygulamadır; Microsoft, Sony, Samsung, LG, Start.io, Adsterra veya
+    Google ile resmî bir bağı yoktur. Bu sayfa çerez ve izleme kodu kullanmaz.
   </footer>
 </main>
 </body>
